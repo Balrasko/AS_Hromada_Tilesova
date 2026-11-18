@@ -7,6 +7,7 @@ __pycache__/
 outputs/
 outputs_architectural_drift/
 figures/
+figures_architectural_drift/
 .matplotlib-cache/
 
 # C extensions
@@ -226,3 +227,7 @@ __marimo__/
 
 #mac
 .DS_Store
+
+# Vylepšený experiment: klon JabRef a generované výstupy
+architectural_drift_v2/external/
+architectural_drift_v2/outputs/
