@@ -1,6 +1,10 @@
+import sys
 import unittest
+from pathlib import Path
 
-from architectural_drift_experiment import (
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from architectural_drift_experiment import (  # noqa: E402
     SimulationConfig,
     make_summary,
     run_experiment,

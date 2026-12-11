@@ -8,6 +8,7 @@ ktorý zodpovedá tabuľke v eseji.
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from architectural_drift_experiment import (
@@ -17,8 +18,10 @@ from architectural_drift_experiment import (
     run_experiment,
     run_frequency_sensitivity,
 )
-# Spoločný štýl s grafmi k prvej eseji (figures.py nastavuje aj backend Agg).
-from figures import COMMA_AXIS, INK_MUTED, SINGLE, WHITE, WIDE, _save, _style
+# Spoločný štýl grafov je v koreni repozitára (plot_style.py); backend Agg nastavuje
+# architectural_drift_experiment.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from plot_style import COMMA_AXIS, INK_MUTED, SINGLE, WHITE, WIDE, _save, _style  # noqa: E402
 
 import matplotlib.pyplot as plt
 import numpy as np

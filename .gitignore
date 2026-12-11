@@ -229,9 +229,9 @@ __marimo__/
 .DS_Store
 
 # Vylepšený experiment: klon JabRef a generované výstupy
-architectural_drift_v2/external/
-architectural_drift_v2/outputs/
+architectural_drift/jabref/external/
+architectural_drift/jabref/outputs/
 
 # SATD experiment: klony Prometheus a grpc-go
-satd_experiment/external/
-satd_experiment/outputs/
+technical_debt/satd/external/
+technical_debt/satd/outputs/

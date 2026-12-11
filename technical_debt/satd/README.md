@@ -1,6 +1,8 @@
 # SATD experiment – riadený a neriadený technický dlh v reálnych projektoch
 
-Empirické doplnenie k eseji **„Lean Architecture a technický dlh ako vedomá voľba“**. Simulácia (`../technical_debt_experiment.py`) ukazuje, že rozhodujúci je mechanizmus splácania dlhu. Esej tvrdí, že prijateľný dlh je **riadený**: zámerný, evidovaný, s vlastníkom a plánom splatenia. Tento experiment to overuje na reálnych dátach.
+> Experiment k eseji [Lean Architecture a technický dlh](../README.md). Prehľad celého repozitára je v hlavnom [README.md](../../README.md).
+
+Empirické doplnenie k eseji **„Lean Architecture a technický dlh ako vedomá voľba“**. Simulácia ([`../simulation/technical_debt_experiment.py`](../simulation/README.md)) ukazuje, že rozhodujúci je mechanizmus splácania dlhu. Esej tvrdí, že prijateľný dlh je **riadený**: zámerný, evidovaný, s vlastníkom a plánom splatenia. Tento experiment to overuje na reálnych dátach.
 
 ## Čo meriame
 
@@ -82,9 +84,9 @@ Pre esej z toho vyplýva: samotné označenie vlastníka nestačí. Riadenosť p
 
 ```bash
 # z koreňa repozitára, závislosti sú spoločné (requirements.txt)
-python satd_experiment/satd_analysis.py    # pri prvom behu naklonuje Prometheus (~310 MB) a grpc-go (~50 MB) do external/
-python satd_experiment/satd_figures.py
-python -m unittest discover -s satd_experiment/tests
+python technical_debt/satd/satd_analysis.py    # pri prvom behu naklonuje Prometheus (~310 MB) a grpc-go (~50 MB) do external/
+python technical_debt/satd/satd_figures.py
+python -m unittest discover -s technical_debt/satd/tests
 ```
 
 Výstupy v `outputs/`:

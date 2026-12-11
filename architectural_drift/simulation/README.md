@@ -1,6 +1,6 @@
 # Architektonický drift – simulačný experiment
 
-> Prehľad celého repozitára je v hlavnom [README.md](README.md).
+> Experiment k eseji [Architektonický drift](../README.md). Prehľad celého repozitára je v hlavnom [README.md](../../README.md).
 
 Experiment je praktickou prílohou k eseji **„Architektonický drift, ako zabrániť postupnému rozpadu softvérovej architektúry“**. Počas 25 sprintov porovnáva tri spôsoby údržby plánovanej štvorvrstvovej architektúry systému objednávok:
 
@@ -12,13 +12,16 @@ Model rozlišuje architektonický drift ako počet aktívnych porušení plánov
 
 ## Spustenie
 
-Závislosti sú spoločné s prvým experimentom:
+Závislosti sú spoločné pre celý repozitár:
 
 ```bash
+# z koreňa repozitára
 source .venv/bin/activate
 pip install -r requirements.txt
+cd architectural_drift/simulation
 python architectural_drift_experiment.py
 python figures_architectural_drift.py   # grafy do eseje
+python -m unittest discover -s tests
 ```
 
 Voliteľné parametre:
@@ -57,7 +60,7 @@ Relatívny drift index je percentuálny pomer aktívnych porušení k odhadovan�
 
 ## Výstupy
 
-`figures_architectural_drift.py` vytvorí kompaktné grafy bez nadpisov v rovnakom štýle ako `figures.py` (300 DPI, desatinná čiarka). Grafy v eseji sú vygenerované príkazom `python figures_architectural_drift.py --output-dir ../Essay_2/obrazky`.
+`figures_architectural_drift.py` vytvorí kompaktné grafy bez nadpisov v spoločnom štýle z [plot_style.py](../../plot_style.py) (300 DPI, desatinná čiarka). Grafy v eseji sú vygenerované príkazom `python figures_architectural_drift.py --output-dir ../../../Essay_2/obrazky`.
 
 Hlavný skript `architectural_drift_experiment.py` vytvorí kompletný DataFrame po iteráciách, konečnú tabuľku a grafy:
 

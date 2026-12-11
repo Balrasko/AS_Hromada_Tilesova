@@ -1,6 +1,8 @@
 # Architektonický drift v2 – meranie na reálnom projekte (JabRef)
 
-Vylepšenie experimentu k eseji **„Architektonický drift, ako zabrániť postupnému rozpadu softvérovej architektúry“**. Pôvodná simulácia (`../architectural_drift_experiment.py`) ilustruje mechanizmus driftu na zvolených parametroch. Tento experiment dopĺňa **empirické meranie**: ako sa vyvíjal počet porušení architektonických pravidiel v reálnom open-source projekte a čo sa stalo, keď sa automatická kontrola pravidiel zapla, vypla a opäť zapla.
+> Experiment k eseji [Architektonický drift](../README.md). Prehľad celého repozitára je v hlavnom [README.md](../../README.md).
+
+Vylepšenie experimentu k eseji **„Architektonický drift, ako zabrániť postupnému rozpadu softvérovej architektúry“**. Pôvodná simulácia ([`../simulation/architectural_drift_experiment.py`](../simulation/README.md)) ilustruje mechanizmus driftu na zvolených parametroch. Tento experiment dopĺňa **empirické meranie**: ako sa vyvíjal počet porušení architektonických pravidiel v reálnom open-source projekte a čo sa stalo, keď sa automatická kontrola pravidiel zapla, vypla a opäť zapla.
 
 ## Prečo JabRef
 
@@ -61,9 +63,9 @@ Schválené výnimky `model → logic` neexistovali do augusta 2020; po zaveden�
 
 ```bash
 # z koreňa repozitára, závislosti sú spoločné (requirements.txt)
-python architectural_drift_v2/jabref_drift_analysis.py   # pri prvom behu naklonuje JabRef (~300 MB) do external/
-python architectural_drift_v2/jabref_figures.py
-python -m unittest discover -s architectural_drift_v2/tests
+python architectural_drift/jabref/jabref_drift_analysis.py   # pri prvom behu naklonuje JabRef (~300 MB) do external/
+python architectural_drift/jabref/jabref_figures.py
+python -m unittest discover -s architectural_drift/jabref/tests
 ```
 
 Výstupy v `outputs/`:
