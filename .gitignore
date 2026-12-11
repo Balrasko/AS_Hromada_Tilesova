@@ -231,3 +231,7 @@ __marimo__/
 # Vylepšený experiment: klon JabRef a generované výstupy
 architectural_drift_v2/external/
 architectural_drift_v2/outputs/
+
+# SATD experiment: klony Prometheus a grpc-go
+satd_experiment/external/
+satd_experiment/outputs/
