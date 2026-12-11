@@ -5,8 +5,8 @@
 Experiment je praktickou prílohou k eseji **„Architektonický drift, ako zabrániť postupnému rozpadu softvérovej architektúry“**. Počas 25 sprintov porovnáva tri spôsoby údržby plánovanej štvorvrstvovej architektúry systému objednávok:
 
 - **NO ARCHITECTURE GOVERNANCE** – tím optimalizuje okamžitú rýchlosť a nekontroluje smer závislostí,
-- **PERIODIC REVIEW & REFACTORING** – používa code review, ADR a refactoring každých šesť sprintov,
-- **CONTINUOUS ARCHITECTURE GUARDRAILS** – investuje do dependency testov a pravidiel v CI, ktoré väčšinu porušení zastavia ešte pred zlúčením kódu.
+- **PERIODIC REVIEW & REFACTORING** – code review zachytí približne polovicu porušení, refactoring každých šesť sprintov odstráni 60 % porušení aj dlhu,
+- **CONTINUOUS ARCHITECTURE GUARDRAILS** – investuje do ADR šablón, dependency testov a pravidiel v CI, ktoré väčšinu porušení zastavia ešte pred zlúčením kódu; zvyšné porušenia odstraňuje krátkym refactoringom každých päť sprintov.
 
 Model rozlišuje architektonický drift ako počet aktívnych porušení plánovaných pravidiel a architektonickú eróziu ako rastúci architektonický dlh. Dlh získava malý „úrok“, pretože staré porušenia vedú k ďalším obchádzkam a strate znalosti pôvodného zámeru.
 
@@ -18,6 +18,7 @@ Závislosti sú spoločné s prvým experimentom:
 source .venv/bin/activate
 pip install -r requirements.txt
 python architectural_drift_experiment.py
+python figures_architectural_drift.py   # grafy do eseje
 ```
 
 Voliteľné parametre:
@@ -56,7 +57,9 @@ Relatívny drift index je percentuálny pomer aktívnych porušení k odhadovan�
 
 ## Výstupy
 
-Skript vytvorí kompletný DataFrame po iteráciách, konečnú tabuľku a grafy:
+`figures_architectural_drift.py` vytvorí kompaktné grafy bez nadpisov v rovnakom štýle ako `figures.py` (300 DPI, desatinná čiarka). Grafy v eseji sú vygenerované príkazom `python figures_architectural_drift.py --output-dir ../Essay_2/obrazky`.
+
+Hlavný skript `architectural_drift_experiment.py` vytvorí kompletný DataFrame po iteráciách, konečnú tabuľku a grafy:
 
 - aktívnych porušení architektúry,
 - architektonického dlhu a drift indexu,
