@@ -1,6 +1,6 @@
 # Lean Architecture a technický dlh – simulačný experiment
 
-> Prehľad celého repozitára je v hlavnom [README.md](README.md).
+> Experiment k eseji [Lean Architecture a technický dlh](../README.md). Prehľad celého repozitára je v hlavnom [README.md](../../README.md).
 
 Malý reprodukovateľný experiment porovnáva tri stratégie počas 24 sprintov:
 
@@ -13,11 +13,16 @@ Model je zámerne jednoduchý a didaktický. Nie je kalibrovaný na dáta konkr�
 ## Spustenie
 
 ```bash
+# z koreňa repozitára, závislosti sú spoločné (requirements.txt)
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+cd technical_debt/simulation
 python technical_debt_experiment.py
+python -m unittest discover -s tests
 ```
+
+Ďalšie príkazy v tomto README sa spúšťajú z priečinka `technical_debt/simulation/`. Štýl grafov je spoločný s ostatnými experimentmi v [plot_style.py](../../plot_style.py).
 
 Voliteľne možno zmeniť seed, počet iterácií, základnú hranicu splácania a adresár výstupov:
 

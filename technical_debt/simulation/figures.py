@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 from dataclasses import replace
 from pathlib import Path
 
@@ -28,8 +29,21 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
-from matplotlib.ticker import FuncFormatter
 
+# Spoločný štýl grafov je v koreni repozitára (plot_style.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from plot_style import (  # noqa: E402
+    COMMA_AXIS,
+    DPI,
+    INK,
+    INK_MUTED,
+    INK_SECONDARY,
+    SINGLE,
+    WHITE,
+    WIDE,
+    _save,
+    _style,
+)
 from technical_debt_experiment import (
     ProjectSimulator,
     SimulationConfig,
@@ -61,59 +75,13 @@ SHORT_LABELS = {
     NO_REPAYMENT: "Riadený bez splácania",
 }
 
-WHITE = "#ffffff"
-INK = "#0b0b0b"
-INK_SECONDARY = "#52514e"
-INK_MUTED = "#8a8985"
-GRID = "#e6e5e0"
 DIVERGING_LOW = "#2a78d6"  # lean lacnejší
 DIVERGING_MID = "#f0efec"
 DIVERGING_HIGH = "#e34948"  # clean lacnejší
-DPI = 300
-
-SINGLE = (3.4, 2.6)  # polovica šírky A4 (dva grafy vedľa seba)
-WIDE = (6.4, 2.8)  # celá šírka A4
-
-
-def _style() -> None:
-    plt.rcParams.update(
-        {
-            "figure.facecolor": WHITE,
-            "axes.facecolor": WHITE,
-            "savefig.facecolor": WHITE,
-            "axes.edgecolor": INK_MUTED,
-            "axes.labelcolor": INK_SECONDARY,
-            "axes.labelsize": 8,
-            "axes.titlesize": 8.5,
-            "axes.titlecolor": INK,
-            "axes.titlelocation": "left",
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.grid": True,
-            "grid.color": GRID,
-            "grid.linewidth": 0.6,
-            "xtick.color": INK_SECONDARY,
-            "ytick.color": INK_SECONDARY,
-            "xtick.labelsize": 7.5,
-            "ytick.labelsize": 7.5,
-            "legend.fontsize": 7.5,
-            "legend.frameon": False,
-            "font.size": 8,
-            "lines.linewidth": 1.6,
-        }
-    )
 
 
 def _comma(value: float, digits: int = 2) -> str:
     return f"{value:.{digits}f}".replace(".", ",")
-
-
-COMMA_AXIS = FuncFormatter(lambda v, _: f"{round(v, 2):g}".replace(".", ","))
-
-
-def _save(fig: plt.Figure, path: Path) -> None:
-    fig.savefig(path, dpi=DPI, bbox_inches="tight", pad_inches=0.03)
-    plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
